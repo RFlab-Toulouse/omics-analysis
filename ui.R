@@ -909,13 +909,14 @@ shinyUI(fluidPage(
                                                      hr(),
                                                      conditionalPanel(condition ="input.model!='nomodel'  ",
                                                                       fluidRow(
-                                                                        column(4,
+                                                                        column(3,
                                                                                textOutput('nbselectmodel',inline=T),'selected variables',
                                                                                h3("Model Learning")
                                                                         ),
-                                                                        column(4,br(),downloadButton('downloaddatalearning', 'Download learning data')),
+                                                                        column(3,br(),downloadButton('downloaddatalearning', 'Download learning data')),
                                                                         column(2,radioButtons("plotscoremodel", "",c( "boxplot"="boxplot","points" = "points"))),
-                                                                        column(2,br(),checkboxInput("showjiiterboxplot", "Show jitter boxplot", value = FALSE))
+                                                                        column(2, br(),checkboxInput("showjiiterboxplot", "Show jitter boxplot", value = FALSE)),
+                                                                        column(2, colourpicker:::colourInput( "graphic_color", "Color picker :", value = "#C8442F"))
                                                                       ),
                                                                       conditionalPanel(condition ="input.model=='elasticnet' || input.model=='svm' || input.model=='randomforest' || input.model=='xgboost'",
                                                                                        fluidRow(

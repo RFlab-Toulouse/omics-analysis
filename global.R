@@ -4206,7 +4206,7 @@ replaceNAoneline<-function(lineNA,toto,rempNA){
   return(linessNA)
 }
 
-ROCcurve<-function(validation,decisionvalues,maintitle="Roc curve",graph=T,ggplot=T){
+ROCcurve<-function(validation,decisionvalues,maintitle="Roc curve",graph=T,ggplot=T, roccol = "#C8442F"){
   
   validation<-factor(validation,levels = rev(levels(validation)),ordered = TRUE)
   
@@ -4229,7 +4229,7 @@ ROCcurve<-function(validation,decisionvalues,maintitle="Roc curve",graph=T,ggplo
     )
     
     col<-gg_color_hue(3)
-    roccol<-col[1]
+    # roccol<-col[1]
     bin = 0.01
     diag = data.frame(x = seq(0, 1, by = bin), y = rev(seq(0, 1, by = bin)))
     p <- ggplot(data = roc, aes(x = x, y = y)) + 

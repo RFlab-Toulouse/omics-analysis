@@ -1573,7 +1573,8 @@ output$downloaddatalearning <- downloadHandler(
 output$plotmodeldecouvroc <- renderPlot({
   datalearningmodel<<-MODEL()$DATALEARNINGMODEL
   ROCcurve(validation = datalearningmodel$reslearningmodel$classlearning,
-           decisionvalues =  datalearningmodel$reslearningmodel$scorelearning, maintitle = "ROC Curve - Learning Model")
+           decisionvalues =  datalearningmodel$reslearningmodel$scorelearning, 
+           maintitle = "ROC Curve - Learning Model", roccol = input$graphic_color)
            
 })
 # output$plotdcalearning <- renderPlot({
@@ -1626,7 +1627,8 @@ output$downloadplotdecouvroc = downloadHandler(
   content = function(file) {
     ggsave(file, plot =  ROCcurve(validation = datalearningmodel$reslearningmodel$classlearning,
                                   decisionvalues =  datalearningmodel$reslearningmodel$scorelearning, 
-                                  maintitle = "ROC Curve - Learning Model"
+                                  maintitle = "ROC Curve - Learning Model", 
+                                  roccol = input$graphic_color
                                   ),  device = input$paramdownplot)},
   contentType=NA)
 
@@ -1634,7 +1636,8 @@ output$downloaddatadecouvroc <- downloadHandler(
   filename = function() { paste('dataset', '.',input$paramdowntable, sep='') },
   content = function(file) {
     downloaddataset(ROCcurve(validation = datalearningmodel$reslearningmodel$classlearning,
-                             decisionvalues =  datalearningmodel$reslearningmodel$scorelearning,graph=F),
+                             decisionvalues = datalearningmodel$reslearningmodel$scorelearning,
+                             graph=F, roccol = input$graphic_color),
                     file) })
 
 output$plotmodeldecouvbp <- renderPlot({
@@ -1731,7 +1734,8 @@ output$plotmodelvalroc <- renderPlot({
   datavalidationmodel<-MODEL()$DATAVALIDATIONMODEL
   ROCcurve(validation =  datavalidationmodel$resvalidationmodel$classval,
            decisionvalues =  datavalidationmodel$resvalidationmodel$scoreval,
-           maintitle = "ROC curve - Validation Model"
+           maintitle = "ROC curve - Validation Model",
+           roccol = input$graphic_color
            )
 })
 
@@ -1762,13 +1766,17 @@ output$downloadplotvalroc = downloadHandler(
   content = function(file) {
     ggsave(file, plot =ROCcurve(validation =  MODEL()$DATAVALIDATIONMODEL$resvalidationmodel$classval,
                                 decisionvalues =  MODEL()$DATAVALIDATIONMODEL$resvalidationmodel$scoreval,
-                                maintitle = "ROC curve - Validation Model"),  device = input$paramdownplot)},
+                                maintitle = "ROC curve - Validation Model", 
+                                roccol = input$graphic_color
+                                ),  device = input$paramdownplot)},
   contentType=NA)
 
 output$downloaddatavalroc <- downloadHandler(
   filename = function() { paste('dataset', '.',input$paramdowntable, sep='') },
   content = function(file) {
-    downloaddataset(   ROCcurve(validation =  MODEL()$DATAVALIDATIONMODEL$resvalidationmodel$classval,decisionvalues =  MODEL()$DATAVALIDATIONMODEL$resvalidationmodel$scoreval,graph=F ), file) 
+    downloaddataset(ROCcurve(validation =  MODEL()$DATAVALIDATIONMODEL$resvalidationmodel$classval,
+                                decisionvalues =  MODEL()$DATAVALIDATIONMODEL$resvalidationmodel$scoreval,
+                                graph=F, roccol = input$graphic_color), file) 
     })
 
 output$plotggroc_learning <- renderPlot({
@@ -1778,6 +1786,7 @@ output$plotggroc_learning <- renderPlot({
                        as.numeric(dl$reslearningmodel$scorelearning), quiet = TRUE)
   ggroc_auc_binary(roc_obj,
                    title    = paste("ROC Curve \u2014", input$model, "(Learning)"),
+                   c_main = input$graphic_color,
                    subtitle = paste(MODEL()$GROUPS["positif"], "vs", MODEL()$GROUPS["negatif"]))
 })
 
@@ -1787,7 +1796,9 @@ output$downloadggroc_learning <- downloadHandler(
     dl  <- MODEL()$DATALEARNINGMODEL
     roc <- pROC::roc(as.vector(dl$reslearningmodel$classlearning),
                      as.numeric(dl$reslearningmodel$scorelearning), quiet = TRUE)
-    ggsave(file, plot = ggroc_auc_binary(roc, title = paste("ROC Curve \u2014", input$model, "(Learning)")),
+    ggsave(file, plot = ggroc_auc_binary(roc, 
+                                         c_main = input$graphic_color,
+                                         title = paste("ROC Curve \u2014", input$model, "(Learning)")),
            device = input$paramdownplot)
   }, contentType = NA)
 
@@ -1802,6 +1813,7 @@ output$plotdotplot_learning <- renderPlot({
     seuil        = input$thresholdmodel,
     x_label      = "" , #input$model,
     types        = "" , #"Learning",
+    main_c = input$graphic_color,
     group_labels = c(levels(lf)[2], levels(lf)[1])
   )$plot
 })
@@ -1818,6 +1830,7 @@ output$downloaddotplot_learning <- downloadHandler(
       seuil        = input$thresholdmodel,
       x_label      = "" , #input$model,
       types        = "" , #"Learning",
+      main_c = input$graphic_color,
       group_labels = c(levels(lf)[2], levels(lf)[1]))$plot,
            device = input$paramdownplot)
   }, contentType = NA)
@@ -1829,6 +1842,7 @@ output$plotggroc_val <- renderPlot({
                        as.numeric(dv$resvalidationmodel$scoreval), quiet = TRUE)
   ggroc_auc_binary(roc_obj,
                    title    = paste("ROC Curve \u2014", input$model, "(Validation)"),
+                   c_main = input$graphic_color,
                    subtitle = paste(MODEL()$GROUPS["positif"], "vs", MODEL()$GROUPS["negatif"]))
 })
 
@@ -1838,7 +1852,9 @@ output$downloadggroc_val <- downloadHandler(
     dv  <- MODEL()$DATAVALIDATIONMODEL
     roc <- pROC::roc(as.vector(dv$resvalidationmodel$classval),
                      as.numeric(dv$resvalidationmodel$scoreval), quiet = TRUE)
-    ggsave(file, plot = ggroc_auc_binary(roc, title = paste("ROC Curve \u2014", input$model, "(Validation)")),
+    ggsave(file, plot = ggroc_auc_binary(roc, 
+                                         c_main = input$graphic_color,
+                                         title = paste("ROC Curve \u2014", input$model, "(Validation)")),
            device = input$paramdownplot)
   }, contentType = NA)
 
@@ -1853,6 +1869,7 @@ output$plotdotplot_val <- renderPlot({
     seuil        = input$thresholdmodel,
     x_label      = "" , #input$model,
     types        = "" , #"Learning",
+    main_c = input$graphic_color,
     group_labels = c(levels(lf)[2], levels(lf)[1])
   )$plot
 })
@@ -1869,6 +1886,7 @@ output$downloaddotplot_val <- downloadHandler(
       seuil        = input$thresholdmodel,
       x_label      = "" , #input$model,
       types        = "" , #"Learning",
+      main_c = input$graphic_color,
       group_labels = c(levels(lf)[2], levels(lf)[1]))$plot,
            device = input$paramdownplot)
   }, contentType = NA)
